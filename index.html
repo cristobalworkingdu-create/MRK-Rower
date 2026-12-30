@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERACH 划船机在售看板</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171716);--ink:light-dark(#111,#f3f3f0);--mute:light-dark(#5b5b57,#b3b3ad);--line:light-dark(#d8d8d4,#3b3b38);--plane:light-dark(#f1f1ee,#232321)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.w{max-width:1280px;margin:auto;padding:26px 20px 30px}h1{font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 8px}p{margin:0}.m{color:var(--mute);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;padding:18px 0 14px}.seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.seg span{font-size:14px;color:var(--mute);margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 13px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #2468e0;outline-offset:2px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:900px;font-variant-numeric:tabular-nums}th{text-align:left;font-size:14px;padding:8px;border-bottom:2px solid var(--ink)}td{padding:3px;border-bottom:1px solid var(--line)}
+.air{--c:#ff7a1a}.dual{--c:#d92c6f}.water{--c:#2468e0}.mag{--c:#f2c200}
+.name{position:sticky;left:0;background:var(--bg);width:210px;padding:7px 10px;border-left:7px solid var(--c);font-weight:700}.name small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+td a{display:flex;align-items:center;min-height:44px;padding:0 9px;color:inherit;text-decoration:none;font-size:15px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 38%,var(--bg)) var(--p),var(--plane) var(--p))}td a:hover{text-decoration:underline}td.no{text-align:center;color:var(--mute)}
+footer{margin-top:36px;border-top:2px solid var(--ink);padding-top:14px;font-size:14px}
+</style></head><body><div class="w">
+<h1>MERACH 划船机在售看板</h1>
+<p class="m">2026 年 12 月 30 日各渠道公开页面价。色块长度代表价格高低（以 850 为满格，各币种未换算），点击价格打开商品页。</p>
+<div class="bar" id="ctl"></div><p class="m" id="cnt" aria-live="polite"></p>
+<div class="scroll" tabindex="0" aria-label="在售型号价格表，可横向滚动"><table id="t"></table></div>
+<footer><p>价格与在售状态以各商品页为准。TikTok Shop 与沃尔玛的型号按标题和图片对应。</p><p style="margin-top:8px">© Cristobal Du （杜沛明Peiming Du）— All Rights Reserved</p></footer></div>
+<script>{
+const D=[{"k":"R11B4","g":"air","n":"NovaRow R50 Pro","c":{"us":["$559.99","https://merachfit.com/products/novarow-r50-air-resistance-rower"],"de":["€699.99","https://merachfit.de/products/merach-rudergerat-r11b4"],"uk":["£599.99","https://uk.merachfit.com/products/merach-novarow-r50-pro-air-rower"],"fr":["€699.99","https://fr.merachfit.com/products/merach-rameur-r11b4"]}},
+{"k":"R11B2","g":"air","n":"NovaRow R50","c":{"de":["€539.99","https://merachfit.de/products/merach-luft-rudergerat-r50"],"uk":["£431.99","https://uk.merachfit.com/products/merach-r50-rowing-machine-with-air-resistance"],"fr":["€539.99","https://fr.merachfit.com/products/merach-rameur-a-air-r50"]}},
+{"k":"R11B3","g":"air","n":"NovaRow R50 Aura","c":{"us":["$569.99","https://merachfit.com/products/novarow-r50-air-immersive-rowing-machine-for-cardio"],"tt":["$857.99","https://www.tiktok.com/view/product/1732797373852979302"]}},
+{"k":"R30","g":"air","n":"UltraRow R60N","c":{"us":["$799.99","https://merachfit.com/products/ultrarow-r60n-air-magnetic-rower"]}},
+{"k":"R26B3","g":"dual","n":"NovaRow RS3","c":{"us":["$379.99","https://merachfit.com/products/novarow-rs3-magnetic-rowing-machine"],"tt":["$285.99","https://www.tiktok.com/view/product/1729420312257597542"]}},
+{"k":"R26B1","g":"dual","n":"R26B1 双桨","c":{"uk":["£224.99","https://uk.merachfit.com/products/merach-r26b1-magnetic-rower"]}},
+{"k":"950","g":"water","n":"NovaRow 950","c":{"us":["$499.99","https://merachfit.com/products/novarow-950-dual-resistance-rowing-machine"],"tt":["$844.99","https://www.tiktok.com/view/product/1730562552513728614"],"wm":["$599.90","https://www.walmart.com/ip/MERACH-Water-Rowing-Machine-with-Dual-Water-Magnetic-Resistance-Foldable-Wooden-Rower-for-Home-Workouts-350-lbs-Capacity/5235410579"]}},
+{"k":"R28R1","g":"water","n":"CoreRow R28","c":{"us":["$299.99","https://merachfit.com/products/corerow-r28-wooden-water-rower-machine"],"de":["€319.99","https://merachfit.de/products/merach-wasser-rudergerat-r28r1"],"uk":["£289.99","https://uk.merachfit.com/products/merach-r28r1-water-rowing-machine"],"fr":["€339.99","https://fr.merachfit.com/products/rameur-eau-merach-r28r1"]}},
+{"k":"R14","g":"water","n":"R14","c":{"de":["€339.99","https://merachfit.de/products/merach-wasser-rudergerat-r14"],"fr":["€339.99","https://fr.merachfit.com/products/merach-rameur-a-eau-r14r1"]}},
+{"k":"R23","g":"water","n":"CoreRow R300 / R23R1","c":{"us":["$279.99","https://merachfit.com/products/corerow-r300-rubberwood-water-rower"],"uk":["£439.99","https://uk.merachfit.com/products/merach-r23r1-water-rowing-machine"]}},
+{"k":"R23O1","g":"water","n":"R23O1","c":{"uk":["£419.99","https://uk.merachfit.com/products/merach-r23o1-water-rowing-machine"]}},
+{"k":"R21B2","g":"mag","n":"NovaRow R7 / Q3","c":{"us":["$359.99","https://merachfit.com/products/r7-self-powered-magnetic-rowing-machine-for-beginners-with-display"],"de":["€299.99","https://merachfit.de/products/merach-q3-magnetisches-rudergerate"],"uk":["£299.99","https://uk.merachfit.com/products/merach-q3-magnetic-rowing-machine"],"fr":["€409.99","https://fr.merachfit.com/products/merach-rameur-r21b2"]}},
+{"k":"R21B3","g":"mag","n":"NovaRow R7 Aura / Q3 Aura","c":{"us":["$499.99","https://merachfit.com/products/quiet-home-rowing-machine-with-rotating-screen"],"de":["€609.99 缺货","https://merachfit.de/products/merach-rudergerat-r21b3"],"uk":["£569.99","https://uk.merachfit.com/products/merach-r7-aura-rowing-machine-with-21-5-inch-hd-screen"],"fr":["€609.99","https://fr.merachfit.com/products/merach-rameur-r21b3"],"tt":["$714.99","https://www.tiktok.com/view/product/1732797131729047654"]}},
+{"k":"R02B7","g":"mag","n":"Q1S","c":{"uk":["£199.99","https://uk.merachfit.com/products/merach-magnetic-rower-q1s"],"tt":["$267.79","https://shop.tiktok.com/us/pdp/merach-q1s-magnetic-rowing-machine-silent-workout-350lb/1731958374058791014"],"wm":["$199.99 起","https://www.walmart.com/ip/MERACH-Magnetic-Rowing-Machine-Quiet-16-Levels-of-Resistance-Bluetooth-Black-Rower-for-Home-Workout/2280734983"]}},
+{"k":"R02B8","g":"mag","n":"Q1S Pro","c":{"uk":["£219.99","https://uk.merachfit.com/products/merach-q1s-pro-magnetic-rowing-machine"],"wm":["$209.99","https://www.walmart.com/ip/MERACH-Rower-Machine-Bluetooth-16-levels-Quiet-Magnetic-Smart-Auto-Resistance-Rower-for-Home-Use/3248077024"]}},
+{"k":"R02B9","g":"mag","n":"Q1S Self-Powered / Q1S Pro 2.0","c":{"us":["$299.99","https://merachfit.com/products/q1s-self-powered-auto-magnetic-rower"],"de":["€269.99","https://merachfit.de/products/merach-magnetisches-rudergerat-q1s-pro-2-0"],"uk":["£237.00","https://uk.merachfit.com/products/merach-q1s-pro-2-0-magnetic-rower"],"fr":["€309.99","https://fr.merachfit.com/products/merach-rameur-magnetique-r02b9"]}},
+{"k":"R02B10","g":"mag","n":"Q1S HD / Q1S Aura","c":{"us":["$309.99","https://merachfit.com/products/q1s-interactive-rowing-machine-with-hd-display"],"de":["€379.99","https://merachfit.de/products/merach-q1s-pro-3-0-magnetisches-rudergerat-mit-display"],"uk":["£449.99","https://uk.merachfit.com/products/merach-q1s-pro-3-0-magnetic-rowing-machine-with-hd-screen"],"fr":["€459.99","https://fr.merachfit.com/products/rameur-magnetique-merach-r02b10"]}},
+{"k":"R15B1","g":"mag","n":"R15 Pro","c":{"us":["$269.99","https://merachfit.com/products/r15-pro-electromagnetic-rowing-machine"],"de":["€254.99","https://merachfit.de/products/merach-magnetisches-rudergerate-r15-pro"],"uk":["£294.49","https://uk.merachfit.com/products/merach-15-pro-magnetic-rowing-machine"],"fr":["€256.49","https://fr.merachfit.com/products/rameur-electromagnetique-merach-r15b1"]}},
+{"k":"R15B2","g":"mag","n":"R15","c":{"de":["€249.99","https://merachfit.de/products/merach-magnetisches-rudergerate-r15"],"uk":["£209.99","https://uk.merachfit.com/products/merach-r15-magnetic-rowing-machine"],"fr":["€249.99","https://fr.merachfit.com/products/merach-rameur-magnetique-r15b2"]}},
+{"k":"R15B3","g":"mag","n":"R15 Pro 3.0","c":{"de":["€599.99","https://merachfit.de/products/merach-r15-pro-3-0-magnetisches-rudergerate-mit-hd-bildschirm"],"uk":["£539.99","https://uk.merachfit.com/products/merach-r15-pro-3-0-magnetic-rowing-machine-with-hd-screen"],"fr":["€599.99","https://fr.merachfit.com/products/merach-rameur-r15b3"]}},
+{"k":"R15B4","g":"mag","n":"R15 2.0 / R15 Pro 2.0","c":{"de":["€399.99","https://merachfit.de/products/merach-r15-pro-2-0-magnetisches-rudergerate"],"uk":["£316.98","https://uk.merachfit.com/products/merach-r15-2-0-magnetic-rowing-machine"],"fr":["€399.99","https://fr.merachfit.com/products/merach-rameur-r15b4"]}}];
+const G={air:'风阻',dual:'双桨',water:'水阻',mag:'磁阻'},C={us:'美国独立站',tt:'TikTok Shop',wm:'沃尔玛',de:'德国站',uk:'英国站',fr:'法国站'},R={us:['us','tt','wm'],eu:['de','uk','fr']};
+const O={g:['品类',{all:'全部',...G}],r:['区域',{all:'美国 + 欧洲',us:'美国',eu:'欧洲'}],s:['排序',{cat:'按品类',lo:'价格从低到高',hi:'价格从高到低'}]},st={g:'all',r:'all',s:'cat'},$=i=>document.getElementById(i);
+$('ctl').innerHTML=Object.entries(O).map(([k,[n,o]])=>`<div class="seg" role="group" aria-label="${n}"><span>${n}</span>${Object.entries(o).map(([v,t])=>`<button id="${k}-${v}" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`).join('');
+const num=s=>parseFloat(s.replace(/[^\d.]/g,'')),draw=()=>{
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]==b.dataset.v));
+const cs=st.r=='all'?Object.keys(C):R[st.r],lo=x=>Math.min(...cs.filter(c=>x.c[c]).map(c=>num(x.c[c][0])));
+let xs=D.filter(x=>(st.g=='all'||x.g==st.g)&&cs.some(c=>x.c[c]));if(st.s!='cat')xs.sort((a,b)=>(lo(a)-lo(b))*(st.s=='lo'?1:-1));
+$('cnt').textContent=xs.length+' 个在售型号';
+$('t').innerHTML=`<thead><tr><th>型号</th>${cs.map(c=>`<th>${C[c]}</th>`).join('')}</tr></thead><tbody>${xs.map(x=>`<tr class="${x.g}"><td class="name">${x.n}<small>${x.k} · ${G[x.g]}</small></td>${cs.map(c=>x.c[c]?`<td><a style="--p:${Math.min(100,num(x.c[c][0])/8.5)}%" href="${x.c[c][1]}" target="_blank" rel="noopener">${x.c[c][0]}</a></td>`:'<td class="no">–</td>').join('')}</tr>`).join('')}</tbody>`};
+$('ctl').onclick=e=>{const b=e.target.closest('button');if(b){st[b.dataset.k]=b.dataset.v;draw()}};draw();
+}</script></body></html>
